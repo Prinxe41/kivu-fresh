@@ -1,0 +1,2 @@
+exports.requireAuth=(req,res,next)=>{if(!req.session.user){req.session.returnTo=req.originalUrl;req.flash('error','Please sign in to continue.');return res.redirect('/login');}next();};
+exports.requireRole=(...roles)=>(req,res,next)=>{if(!req.session.user)return res.redirect('/login');if(!roles.includes(req.session.user.role)){req.flash('error','You are not authorized to access that page.');return res.redirect('/dashboard');}next();};

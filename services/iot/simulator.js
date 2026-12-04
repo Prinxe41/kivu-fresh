@@ -1,0 +1,3 @@
+const db=require('../../config/database');
+const notifications=require('../notifications');
+exports.record=async(facilityId,temperature,source='simulator')=>{const [r]=await db.execute('INSERT INTO temperature_readings(facility_id,temperature_c,source) VALUES(?,?,?)',[facilityId,temperature,source]);if(Number(temperature)>4){const [ops]=await db.execute("SELECT u.id FROM users u WHERE u.role IN ('admin','storage_operator') AND u.is_active=1");for(const u of ops)await notifications.create(u.id,'Cold-storage temperature warning',`Facility #${facilityId} recorded ${temperature}°C (above 4°C).`,'warning','/storage');}return r.insertId;};

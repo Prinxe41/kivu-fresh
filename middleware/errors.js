@@ -1,0 +1,1 @@
+module.exports=(err,req,res,next)=>{console.error(err);const status=err.status||500;res.status(status);if(req.accepts('html'))return res.render('error',{title:'Something went wrong',message:process.env.NODE_ENV==='production'?'An unexpected error occurred.':err.message,status});res.json({error:err.message||'Internal server error'});};
